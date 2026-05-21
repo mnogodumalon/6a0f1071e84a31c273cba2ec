@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Unternehmensstammdaten": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "analysedatum",
+        "waehrung"
+      ],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten-Entity ohne Number-Felder und Berechnungen. Alle Felder sind Text, Date oder Lookup. Keine Aggregate oder Produkte möglich."
+    },
+    "Aktiva-Erfassung": {
+      "placeholders_set": 44,
+      "defaults_keys": [],
+      "computed_keys": [
+        "summe_immat_av",
+        "summe_finanzanlagen",
+        "summe_sachanlagen",
+        "summe_anlagevermoegen",
+        "summe_vorraete",
+        "summe_forderungen",
+        "summe_wertpapiere_uv",
+        "summe_liquide_mittel",
+        "summe_umlaufvermoegen",
+        "summe_aktiva"
+      ],
+      "reason": "Bilanzstruktur mit hierarchischen Aggregaten (ARCHETYP 1). Immaterielle Vermögensgegenstände, Sachanlagen und Finanzanlagen als Zwischensummen. Umlaufvermögen aus vier Kategorien (Vorräte, Forderungen, Wertpapiere, Liquide Mittel). Finale Summe Aktiva als Basis + Umlaufvermögen + RAP-Positionen."
+    },
+    "Passiva-Erfassung": {
+      "placeholders_set": 31,
+      "defaults_keys": [],
+      "computed_keys": [
+        "summe_gewinnruecklagen",
+        "summe_eigenkapital",
+        "summe_rueckstellungen",
+        "summe_verbindlichkeiten",
+        "summe_passiva"
+      ],
+      "reason": "Bilanzstruktur mit hierarchischen Aggregaten (ARCHETYP 1). Gewinnrücklagen als Zwischensumme. Eigenkapital aus Grundkapital, Rücklagen und Ergebnis. Verbindlichkeiten aus 8 Positionen. Finale Summe Passiva = EK + Rückstellungen + Verbindlichkeiten + RAP."
+    }
+  }
+}
